@@ -16,9 +16,6 @@ export default {
     {
       // Open apple.com and example.com urls in Safari
       match: [
-        /.*openai.com/,
-        /.*claude.ai/,
-        /.*\.claude.com/,
         /.*apple.com/,
         /^https?:\/\/.*chatgpt\.com\/.*$/,  // Matches http or https URLs
         "google.com/*", // match google.com urls
