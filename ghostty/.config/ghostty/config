@@ -1,4 +1,6 @@
 keybind = global:cmd+f1=toggle_quick_terminal
+keybind = super+d=new_split:down
+keybind = super+shift+d=new_split:down
 
 font-size = 16
 font-family = "JetBrainsMono Nerd Font Mono"
