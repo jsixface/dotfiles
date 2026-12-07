@@ -15,6 +15,26 @@ fi
 
 # Determine the current OS
 current_os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+os_regex="$current_os"
+if [ "$current_os" = "darwin" ]; then
+    os_regex="darwin|macos"
+fi
+
+# Determine the current architecture as a regex covering the common
+# naming conventions used in release asset names
+case "$(uname -m)" in
+    x86_64 | amd64)
+        arch_regex="x86_64|amd64"
+        ;;
+    aarch64 | arm64)
+        arch_regex="aarch64|arm64"
+        ;;
+    *)
+        echo "Unsupported architecture: $(uname -m)"
+        exit 1
+        ;;
+esac
+echo "Detected $current_os on $(uname -m)"
 
 # Loop through each line in the input file
 while IFS='|' read -r repo owner pattern new_name; do
@@ -27,12 +47,22 @@ while IFS='|' read -r repo owner pattern new_name; do
     api_url="https://api.github.com/repos/$owner/$repo/releases/latest"
 
     # Get the latest release URL for the current OS and architecture
-    latest_url=$(curl -s $api_url | jq -r "
-                            .assets[] | 
-                            select(.name | contains(\"$current_os\")) |
-                            select( (.name | contains(\"x86\")) or (.name | contains(\"amd64\"))) |
+    # When a pattern is given the asset gets extracted, so only accept tarballs
+    if [ -n "$pattern" ]; then
+        ext_regex='\.(tar\.gz|tgz)$'
+    else
+        ext_regex=''
+    fi
+
+    latest_url=$(curl -sL $api_url | jq -r --arg os "$os_regex" --arg arch "$arch_regex" --arg ext "$ext_regex" '
+                            .assets[] |
+                            select(.name | test($os)) |
+                            select(.name | test($arch)) |
+                            select(.name | test("\\.(sha256|sha512|sig|asc)$") | not) |
+                            select(.name | contains("android") | not) |
+                            select(.name | test($ext)) |
                             .browser_download_url
-                        " | head -1)
+                        ' | head -1)
 
     # Check if a download URL was found
     if [ -n "$latest_url" ]; then
