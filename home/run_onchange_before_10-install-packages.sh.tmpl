@@ -1,14 +1,7 @@
+{{- if eq .chezmoi.os "linux" -}}
 #!/bin/bash
 # Install system packages. Re-runs when the package list changes.
 set -euo pipefail
-{{ if eq .chezmoi.os "darwin" -}}
-# Brewfile hash: {{ include ".chezmoitemplates/Brewfile" | sha256sum }}
-if ! command -v brew > /dev/null; then
-    echo "Homebrew is required: https://brew.sh" >&2
-    exit 1
-fi
-brew bundle --file={{ joinPath .chezmoi.sourceDir ".chezmoitemplates" "Brewfile" | quote }}
-{{- else if eq .chezmoi.os "linux" -}}
 # packages: {{ .linux | join " " }}
 packages=({{ .linux | join " " }})
 if command -v apt-get > /dev/null; then
