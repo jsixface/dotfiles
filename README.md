@@ -4,7 +4,7 @@
   - Managed with [chezmoi](https://www.chezmoi.io); the source lives in `home/` (see `.chezmoiroot`).
   - Install from a clone: `./00_install.sh`
   - Install on a fresh machine without a clone: `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply jsixface/dotfiles`
-  - `chezmoi apply` also installs system packages (`home/.chezmoidata/packages.yaml`: neovim and zsh on Linux),
+  - `chezmoi apply` also installs system packages (neovim and zsh on Linux, `home/run_once_before_10-install-packages.sh`),
     CLI tools into `~/.local/bin` (`home/.chezmoidata/tools.yaml`, latest GitHub releases),
     oh-my-zsh and its plugins (`home/.chezmoiexternal.toml.tmpl`), and syncs NeoVim plugins.
     Externals refresh weekly; set `GITHUB_TOKEN` to avoid GitHub API rate limits.

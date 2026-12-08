@@ -1,5 +1,0 @@
-# Installed with the system package manager (apt, dnf, zypper, pacman) on Linux.
-# macOS: manage the Brewfile at the repo root with ./brewfile.sh.
-linux:
-  - neovim
-  - zsh
