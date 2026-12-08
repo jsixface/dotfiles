@@ -18,6 +18,8 @@ done
 
 [[ -f $HOME/.local/zprofile ]] && source $HOME/.local/zprofile
 [[ -z "$ZSH" ]] && export ZSH="$HOME/.oh-my-zsh"
+# Custom plugins live outside $ZSH, which chezmoi refreshes from upstream
+export ZSH_CUSTOM="$HOME/.oh-my-zsh-custom"
 export LC_ALL=en_US.UTF-8
 
 nul=/dev/null
@@ -40,7 +42,7 @@ plugs=(\
         zsh-dircolors-solarized )
 
 for plug in "${plugs[@]}"; do
-  [[ -d $ZSH/plugins/$plug || -d $ZSH/custom/plugins/$plug ]] && plugins+=($plug)
+  [[ -d $ZSH/plugins/$plug || -d $ZSH_CUSTOM/plugins/$plug ]] && plugins+=($plug)
 done
 
 command -v fzf &> $nul && plugins+=( fzf )

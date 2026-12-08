@@ -10,7 +10,7 @@ else
 	alias ls="ls -G"
 fi
 
-alias -g G='| grep -i'
+[[ -n $ZSH_VERSION ]] && alias -g G='| grep -i'
 alias gca='git commit -a'
 alias glo='git log --oneline --decorate -10'
 alias gst='git status -bs'
@@ -59,14 +59,14 @@ if command -v bat &>$n; then
 	export BAT_STYLE=grid,header,snip
 	export BAT_THEME=gruvbox-dark
 	export BAT_PAGER="$lesscmd -R"
-	alias -g L='| bat'
-	alias -g LL='2>&1 | bat'
+	[[ -n $ZSH_VERSION ]] && alias -g L='| bat'
+	[[ -n $ZSH_VERSION ]] && alias -g LL='2>&1 | bat'
 	alias les=$lesscmd
 	alias less='bat --paging=always'
 	alias cat='bat --paging=never'
 else
-	alias -g L="| less -R"
-	alias -g LL="2>&1 | less"
+	[[ -n $ZSH_VERSION ]] && alias -g L="| less -R"
+	[[ -n $ZSH_VERSION ]] && alias -g LL="2>&1 | less"
 fi
 
 if command -v docker &>$n; then

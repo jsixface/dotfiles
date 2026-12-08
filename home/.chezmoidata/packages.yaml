@@ -1,0 +1,10 @@
+# Installed with the system package manager (apt, dnf, zypper, pacman) on Linux.
+# macOS uses .chezmoitemplates/Brewfile instead.
+linux:
+  - curl
+  - git
+  - htop
+  - jq
+  - neovim
+  - tree
+  - zsh

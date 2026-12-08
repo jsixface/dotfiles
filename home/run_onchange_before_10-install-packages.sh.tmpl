@@ -1,0 +1,26 @@
+#!/bin/bash
+# Install system packages. Re-runs when the package list changes.
+set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
+# Brewfile hash: {{ include ".chezmoitemplates/Brewfile" | sha256sum }}
+if ! command -v brew > /dev/null; then
+    echo "Homebrew is required: https://brew.sh" >&2
+    exit 1
+fi
+brew bundle --file={{ joinPath .chezmoi.sourceDir ".chezmoitemplates" "Brewfile" | quote }}
+{{- else if eq .chezmoi.os "linux" -}}
+# packages: {{ .linux | join " " }}
+packages=({{ .linux | join " " }})
+if command -v apt-get > /dev/null; then
+    sudo apt-get update
+    sudo apt-get install -y "${packages[@]}"
+elif command -v dnf > /dev/null; then
+    sudo dnf install -y "${packages[@]}"
+elif command -v zypper > /dev/null; then
+    sudo zypper --non-interactive install "${packages[@]}"
+elif command -v pacman > /dev/null; then
+    sudo pacman -S --needed --noconfirm "${packages[@]}"
+else
+    echo "No supported package manager found; install manually: ${packages[*]}" >&2
+fi
+{{- end }}

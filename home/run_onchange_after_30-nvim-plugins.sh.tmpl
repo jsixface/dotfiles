@@ -1,0 +1,7 @@
+#!/bin/bash
+# Sync NeoVim plugins. Re-runs when the plugin specs change.
+{{ range glob (printf "%s/dot_config/nvim/lua/plugins/*.lua" .chezmoi.sourceDir) -}}
+# {{ base . }}: {{ include . | sha256sum }}
+{{ end -}}
+command -v nvim > /dev/null || exit 0
+nvim --headless "+Lazy! sync" +qa

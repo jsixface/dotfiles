@@ -1,0 +1,15 @@
+# CLI tools downloaded from the latest GitHub release into ~/.local/bin.
+#   repo:   owner/name
+#   bin:    executable name (also the installed name unless `name` is set)
+#   nested: archive has a top-level directory named after the archive
+#   single: asset is a bare binary, not a tar.gz
+tools:
+  - { repo: sharkdp/bat,        bin: bat,      nested: true }
+  - { repo: bootandy/dust,      bin: dust,     nested: true }
+  - { repo: sharkdp/fd,         bin: fd,       nested: true }
+  - { repo: junegunn/fzf,       bin: fzf }
+  - { repo: BurntSushi/ripgrep, bin: rg,       nested: true }
+  - { repo: dbrgn/tealdeer,     bin: tldr,     single: true }
+  - { repo: ducaale/xh,         bin: xh,       nested: true }
+  - { repo: ajeetdsouza/zoxide, bin: zoxide }
+  - { repo: asdf-vm/asdf,       bin: asdf }

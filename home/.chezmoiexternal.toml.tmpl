@@ -1,0 +1,47 @@
+{{- /* oh-my-zsh and plugins */ -}}
+[".oh-my-zsh"]
+    type = "archive"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/refs/heads/master.tar.gz"
+    stripComponents = 1
+    refreshPeriod = "168h"
+
+[".oh-my-zsh-custom/plugins/zsh-autosuggestions"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-autosuggestions/archive/refs/heads/master.tar.gz"
+    stripComponents = 1
+    refreshPeriod = "168h"
+
+{{- /* CLI tools from GitHub releases */ -}}
+{{ $os := "linux" -}}
+{{ if eq .chezmoi.os "darwin" }}{{ $os = "darwin|apple|macos" }}{{ end -}}
+{{ $arch := "x86_64|amd64" -}}
+{{ if eq .chezmoi.arch "arm64" }}{{ $arch = "aarch64|arm64" }}{{ end -}}
+{{ range .tools }}
+{{- $bin := .bin }}
+{{- $nested := and (hasKey . "nested") .nested }}
+{{- $single := and (hasKey . "single") .single }}
+{{- $matches := list }}
+{{- range (gitHubLatestRelease .repo).Assets }}
+{{-   if and (regexMatch $os (lower .Name)) (regexMatch $arch (lower .Name)) (not (regexMatch "(sha256|sha512|sig|asc|sbom|android)" (lower .Name))) }}
+{{-     if or (and $single (not (regexMatch "\\.(tar\\.gz|tgz|zip|deb|rpm|tar\\.xz|msi)$" .Name))) (and (not $single) (regexMatch "\\.(tar\\.gz|tgz)$" .Name)) }}
+{{-       $matches = append $matches . }}
+{{-     end }}
+{{-   end }}
+{{- end }}
+{{- $musl := list }}
+{{- range $matches }}{{ if regexMatch "musl" .Name }}{{ $musl = append $musl . }}{{ end }}{{ end }}
+{{- $candidates := concat $musl $matches }}
+{{- if $candidates }}
+{{- $asset := index $candidates 0 }}
+[".local/bin/{{ $bin }}"]
+{{- if $single }}
+    type = "file"
+{{- else }}
+    type = "archive-file"
+    path = "{{ if $nested }}{{ trimSuffix ".tgz" (trimSuffix ".tar.gz" $asset.Name) }}/{{ end }}{{ $bin }}"
+{{- end }}
+    url = "{{ $asset.BrowserDownloadURL }}"
+    executable = true
+    refreshPeriod = "168h"
+{{ end }}
+{{- end }}

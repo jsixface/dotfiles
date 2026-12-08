@@ -28,6 +28,7 @@ swupdate () {
 }
 
 
+if [[ -n $ZSH_VERSION ]]; then
 # Define plugin loading function
 function load_directory_specific_plugins() {
   case "$PWD" in
@@ -56,7 +57,11 @@ function chpwd() {
 
 # Also run once when terminal opens (in case you start in the project dir)
 load_directory_specific_plugins
+fi
 
+function mkcd() {
+	mkdir -p "$1" && cd "$1"
+}
 
 function lstar() {
 	tar -tf $1 |less

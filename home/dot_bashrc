@@ -1,0 +1,18 @@
+# Bash config. Aliases and functions are shared with zsh.
+
+for d in /usr/local/go/bin ~/go/bin ~/bin ~/.local/bin; do
+	[[ -d $d && ":$PATH:" != *":$d:"* ]] && export PATH=$PATH:$d
+done
+
+[[ -f $HOME/.shell-aliases ]] && source $HOME/.shell-aliases
+[[ -f $HOME/.shell-functions ]] && source $HOME/.shell-functions
+
+export EDITOR=$(command -vp nvim 2> /dev/null || command -v vi 2> /dev/null)
+export GIT_EDITOR=$EDITOR
+export VISUAL=$EDITOR
+
+if command -v java &> /dev/null; then
+	export JAVA_HOME=$(java -XshowSettings:properties 2>&1 | grep java.home | awk '{print $3}')
+fi
+
+command -v zoxide &> /dev/null && eval "$(zoxide init --cmd j bash)"

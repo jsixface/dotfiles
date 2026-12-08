@@ -1,3 +1,16 @@
 {{ if ne .chezmoi.os "darwin" }}
 .finicky.js
+Library
+{{ end }}
+{{ if ne .chezmoi.os "linux" }}
+.config/terminator
+{{ end }}
+{{ if eq .chezmoi.os "darwin" }}
+.config/Code
+{{ end }}
+{{ if not (lookPath "apt") }}
+bin/apt-list-manual
+{{ end }}
+{{ if not (lookPath "zypper") }}
+bin/zyp-user-installed
 {{ end }}
