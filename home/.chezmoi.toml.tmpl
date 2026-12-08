@@ -1,0 +1,6 @@
+{{- $work := false -}}
+{{- if stdinIsATTY -}}
+{{-   $work = promptBoolOnce . "work" "Is this a work machine" false -}}
+{{- end -}}
+[data]
+    work = {{ $work }}

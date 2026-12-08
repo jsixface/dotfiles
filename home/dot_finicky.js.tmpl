@@ -1,0 +1,5 @@
+{{ if .work -}}
+{{ includeTemplate "finicky-work.js" . }}
+{{- else -}}
+{{ includeTemplate "finicky-personal.js" . }}
+{{- end }}

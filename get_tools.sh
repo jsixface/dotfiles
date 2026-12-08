@@ -2,9 +2,11 @@
 # set -x
 
 # Define the name of the input file
+cd "$(dirname "$0")" || exit 1
 input_file="unix_tools.txt"
 download_dir=$(mktemp --directory)
-to_dir="$HOME/bin"
+to_dir="$HOME/.local/bin"
+mkdir -p "$to_dir"
 echo "Downloading to $download_dir"
 
 # Check if the input file exists
